@@ -2,6 +2,9 @@
 body {
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: 'Inter', sans-serif;
   background: #0f0a1f;
   color: #e5e3ff;
@@ -43,7 +46,9 @@ nav a:hover {
 
 /* ---------- CONTAINER ---------- */
 .container {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1140px;
+  box-sizing: border-box;
   margin: 60px auto;
   padding: 20px;
 }
@@ -95,7 +100,7 @@ nav a:hover {
 footer {
   text-align: center;
   padding: 25px;
-  margin-top: 40px;
+  margin-top: auto;
   background: #1a132f;
   color: #c4b5fd;
   font-size: 14px;
