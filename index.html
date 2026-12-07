@@ -1,89 +1,351 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Ulises, an IT technician and web developer in New York City. Bilingual in English and Spanish.">
-  <title>Ulises Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+/* ---------- GLOBAL DARK THEME ---------- */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', sans-serif;
+  background: #0f0a1f;
+  color: #e5e3ff;
+  cursor: none;
+}
 
-<body>
+h1, h2, h3 {
+  font-weight: 700;
+  color: #c4b5fd;
+}
 
-  <!-- MATRIX BACKGROUND MUST BE FIRST INSIDE BODY -->
-  <canvas id="matrix"></canvas>
-  
+p {
+  line-height: 1.7;
+  color: #dcd7ff;
+}
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="projects.html">Projects</a>
-    <a href="resume.html">Resume</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+/* ---------- NAV ---------- */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+  background: #1a132f;
+  border-bottom: 1px solid #3f2c78;
+}
 
-  <div class="container">
+nav a {
+  text-decoration: none;
+  color: #c4b5fd;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
 
-    <div class="typing">IT Technician • Web Developer • AI Prompt Engineer</div>
+nav a:hover {
+  background: #3f2c78;
+}
 
-    <h1>Hey, I'm Ulises</h1>
+/* ---------- CONTAINER ---------- */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  box-sizing: border-box;
+  margin: 60px auto;
+  padding: 20px;
+}
 
-    <div class="about-layout">
+/* ---------- CARD ---------- */
+.card {
+  background: #1a132f;
+  padding: 35px;
+  border-radius: 22px;
+  border: 1px solid #3f2c78;
+  box-shadow: 0 0 25px rgba(128, 90, 213, 0.25);
+}
 
-  <div class="about-text">
+/* ---------- CUSTOM PURPLE CURSOR ---------- */
+.cursor-dot,
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
 
-    <div class="card">
-      <p>
-        Welcome! Whether you found me through a job application, my resume, or a shared link, I’m glad you’re here.
-        This site is where I show the work I’ve done, the things I’m learning, and the projects I’m building as I grow in tech. Take a look around and see what I can bring to your team or project.
-      </p>
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #c4b5fd;
+}
 
-      <p>
-        I’m bilingual in English and Spanish (se habla español y también colaboro en español), based in New York City, and open to remote or hybrid opportunities. I enjoy solving problems, building tools,
-        and learning new technologies that make life easier for others or giving support when it’s needed. I’m basically your IT guy who actually works and doesn’t let small issues turn into real problems.
-      </p>
+.cursor-outline {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #bfbfbf;
+  background: transparent;
+  filter: none;
+  transition: transform 0.15s ease-out;
+}
 
-      <p>
-        I currently work part time in IT, and I’m looking for meaningful projects or roles where I can contribute, learn, and collaborate with others. I’m also open to new opportunities,
-        whether it’s another part time role, temporary work, contract projects, or a full time position in the field or anything related. I’m always happy to talk and see where I can help.
-      </p>
+@media (max-width: 768px) {
+  .cursor-dot,
+  .cursor-outline {
+    display: none;
+  }
+}
 
-      <p>
-        Out of my work hours, I’m usually creating content, maintaining websites, talking with potential clients, providing technical support, or experimenting with new tech in my day to day.
-      </p>
+/* ---------- FOOTER ---------- */
+footer {
+  text-align: center;
+  padding: 25px;
+  margin-top: auto;
+  background: #1a132f;
+  color: #c4b5fd;
+  font-size: 14px;
+}
 
-      <p>
-        And if I’m not doing any of that, you’ll probably catch me watching a movie. So if you’re reading this,
-        make sure to leave me a message in the contact section about your favorite movies. I’m always down to talk about a good one. 
-      </p>
+footer a {
+  color: #c4b5fd;
+  font-weight: 600;
+  text-decoration: none;
+}
 
+footer a:hover {
+  text-decoration: underline;
+}
 
-    </div>
-  </div>
+/* ---------- CONTACT FORM FIX ---------- */
+form input,
+form textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #3f2c78;
+  background: #140d29;
+  color: #e5e3ff;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
 
- <div class="about-photo">
-  <img src="assets/me.jpg" class="profile-photo" alt="Photo of Ulises">
+form textarea {
+  height: 160px;
+  resize: none;
+}
 
-  <button class="resume-btn" onclick="window.location='resume.html'">
-    <span class="btn-text">View Resume</span>
-  </button>
-</div>
+/* ---------- TYPING LINE (typed by typing.js) ---------- */
+.typing {
+  font-size: 20px;
+  font-weight: 600;
+  color: #c4b5fd;
+  margin-bottom: 25px;
+}
 
+/* Cursor: solid while typing */
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: #c4b5fd;
+}
 
-</div>
+/* When typing ends: blink a few times, then disappear */
+.typing.typing-done::after {
+  animation: typingCursor 0.7s linear 4 forwards;
+}
 
-  <footer>
-    © 2026 Ulises • 
-    <a href="mailto:ulimoratech@gmail.com">ulimoratech@gmail.com</a> • 
-    <a href="https://www.linkedin.com/in/ulises-mora-061217271" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-  </footer>
+@keyframes typingCursor {
+  0%, 49.99% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
 
-  <div class="cursor-dot"></div>
-  <div class="cursor-outline"></div>
+/* Used by the resume button hover effect */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
 
-  <script src="typing.js"></script>
-<script src="cursor.js"></script>
-  <script src="matrix.js"></script>
+/* ---------- MATRIX BACKGROUND ---------- */
+#matrix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: #0f0a1f;
+}
 
-</body>
-</html>
+/* ---------- REGULAR TEXT BOLD + WHITE ---------- */
+.container p,
+.card p,
+.typing {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ---------- TWO-COLUMN ABOUT LAYOUT ---------- */
+.about-layout {
+  display: flex;
+  align-items: flex-start; /* FIXED */
+  justify-content: space-between;
+  gap: 50px;
+  margin-top: 40px;
+}
+
+/* Left side text */
+.about-text {
+  flex: 1;
+}
+
+/* Right side photo */
+.about-photo {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column; /* FIXED */
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Profile photo */
+.profile-photo {
+  width: 340px;
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 0 18px rgba(196, 181, 253, 0.25);
+}
+
+/* ---------- MOBILE RESPONSIVE FIX ---------- */
+@media (max-width: 800px) {
+  .about-layout {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-photo {
+    margin-top: 20px;
+  }
+}
+
+/* ---------- RESUME BUTTON ---------- */
+.resume-btn {
+  margin-top: 20px;
+  padding: 12px 26px;
+  font-size: 18px;
+  font-family: "Courier New", monospace;
+  color: #c4b5fd;
+  background: rgba(15, 10, 31, 0.7);
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 0 12px rgba(196, 181, 253, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.resume-btn:hover {
+  color: #ffffff;
+  border-color: rgba(196, 181, 253, 0.8);
+  box-shadow: 0 0 18px rgba(196, 181, 253, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Default: text visible */
+.resume-btn .btn-text {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Typing animation only on hover */
+.resume-btn:hover .btn-text {
+  animation: typing 1.8s steps(12) forwards;
+}
+
+/* Cursor blink */
+.resume-btn .btn-text::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: #c4b5fd;
+  animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ---------- ABOUT PAGE COLUMNS ---------- */
+.about-columns {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+.about-left {
+  flex: 0 0 340px;
+}
+
+/* ---------- PROJECT CARD SPACING ---------- */
+.project-card {
+  margin-bottom: 25px;
+}
+
+/* ---------- SMALL SCREENS ---------- */
+@media (max-width: 800px) {
+  .about-columns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-left {
+    flex: none;
+    width: 100%;
+  }
+
+  .container {
+    margin: 30px auto;
+    padding: 16px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .typing {
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .resume-image {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- RESPECT REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .typing::after {
+    display: none;
+  }
+
+  .resume-btn:hover .btn-text {
+    animation: none;
+  }
+}
