@@ -129,25 +129,39 @@ form textarea {
   resize: none;
 }
 
-/* ---------- SIMPLE TYPING ANIMATION ---------- */
+/* ---------- TYPING LINE (typed by typing.js) ---------- */
 .typing {
   font-size: 20px;
   font-weight: 600;
   color: #c4b5fd;
-  white-space: nowrap;
-  overflow: hidden;
-  border-right: 3px solid #c4b5fd;
-  animation: typing 3.2s steps(40, end), blink 0.7s step-end 4;
   margin-bottom: 25px;
 }
 
+/* Cursor: solid while typing */
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: #c4b5fd;
+}
+
+/* When typing ends: blink a few times, then disappear */
+.typing.typing-done::after {
+  animation: typingCursor 0.7s linear 4 forwards;
+}
+
+@keyframes typingCursor {
+  0%, 49.99% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Used by the resume button hover effect */
 @keyframes typing {
   from { width: 0; }
   to { width: 100%; }
-}
-
-@keyframes blink {
-  50% { border-color: transparent; }
 }
 
 /* ---------- MATRIX BACKGROUND ---------- */
@@ -307,9 +321,6 @@ form textarea {
   }
 
   .typing {
-    white-space: normal;
-    border-right: none;
-    animation: none;
     font-size: 18px;
   }
 
@@ -325,7 +336,10 @@ form textarea {
 
 /* ---------- RESPECT REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .typing,
+  .typing::after {
+    display: none;
+  }
+
   .resume-btn:hover .btn-text {
     animation: none;
   }
