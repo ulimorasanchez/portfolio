@@ -267,3 +267,66 @@ form textarea {
   50% { opacity: 0; }
   100% { opacity: 1; }
 }
+
+/* ---------- ABOUT PAGE COLUMNS ---------- */
+.about-columns {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+.about-left {
+  flex: 0 0 340px;
+}
+
+/* ---------- PROJECT CARD SPACING ---------- */
+.project-card {
+  margin-bottom: 25px;
+}
+
+/* ---------- SMALL SCREENS ---------- */
+@media (max-width: 800px) {
+  .about-columns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-left {
+    flex: none;
+    width: 100%;
+  }
+
+  .container {
+    margin: 30px auto;
+    padding: 16px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .typing {
+    white-space: normal;
+    border-right: none;
+    animation: none;
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .resume-image {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- RESPECT REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .typing,
+  .resume-btn:hover .btn-text {
+    animation: none;
+  }
+}
