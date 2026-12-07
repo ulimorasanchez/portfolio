@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get in touch with Ulises about IT support, web projects, or job opportunities.">
   <title>Contact Me</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,15 +28,16 @@
     <form action="https://formsubmit.co/ulimoratech@gmail.com" method="POST">
 
       <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="New message from my portfolio">
 
-      <label>Name</label>
-      <input type="text" name="name" required>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required>
 
-      <label>Email</label>
-      <input type="email" name="email" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
 
-      <label>Message</label>
-      <textarea name="message" required></textarea>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
 
       <button type="submit">Send Message</button>
     </form>
@@ -45,7 +48,7 @@
 <footer>
   © 2026 Ulises • 
   <a href="mailto:ulimoratech@gmail.com">ulimoratech@gmail.com</a> • 
-  <a href="https://www.linkedin.com/in/ulises-mora-061217271" target="_blank">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/ulises-mora-061217271" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </footer>
 
 <div class="cursor-dot"></div>
