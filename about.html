@@ -1,459 +1,149 @@
-/* ---------- GLOBAL DARK THEME ---------- */
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  font-family: 'Inter', sans-serif;
-  background: #0f0a1f;
-  color: #e5e3ff;
-  cursor: none;
-}
-
-h1, h2, h3 {
-  font-weight: 700;
-  color: #c4b5fd;
-}
-
-p {
-  line-height: 1.7;
-  color: #dcd7ff;
-}
-
-/* ---------- NAV ---------- */
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  padding: 20px;
-  background: #1a132f;
-  border-bottom: 1px solid #3f2c78;
-}
-
-nav a {
-  text-decoration: none;
-  color: #c4b5fd;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: 0.2s;
-}
-
-nav a:hover {
-  background: #3f2c78;
-}
-
-/* ---------- CONTAINER ---------- */
-.container {
-  width: 100%;
-  max-width: 1140px;
-  box-sizing: border-box;
-  margin: 60px auto;
-  padding: 20px;
-}
-
-/* ---------- CARD ---------- */
-.card {
-  background: #1a132f;
-  padding: 35px;
-  border-radius: 22px;
-  border: 1px solid #3f2c78;
-  box-shadow: 0 0 25px rgba(128, 90, 213, 0.25);
-}
-
-/* ---------- CUSTOM PURPLE CURSOR ---------- */
-.cursor-dot,
-.cursor-outline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 9999;
-}
-
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: #c4b5fd;
-}
-
-.cursor-outline {
-  width: 32px;
-  height: 32px;
-  border: 2px solid #bfbfbf;
-  background: transparent;
-  filter: none;
-  transition: transform 0.15s ease-out;
-}
-
-@media (max-width: 768px) {
-  .cursor-dot,
-  .cursor-outline {
-    display: none;
-  }
-}
-
-/* ---------- FOOTER ---------- */
-footer {
-  text-align: center;
-  padding: 25px;
-  margin-top: auto;
-  background: #1a132f;
-  color: #c4b5fd;
-  font-size: 14px;
-}
-
-footer a {
-  color: #c4b5fd;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-footer a:hover {
-  text-decoration: underline;
-}
-
-/* ---------- CONTACT FORM FIX ---------- */
-form input,
-form textarea {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #3f2c78;
-  background: #140d29;
-  color: #e5e3ff;
-  font-size: 16px;
-  margin-bottom: 18px;
-}
-
-form textarea {
-  height: 160px;
-  resize: none;
-}
-
-/* ---------- TYPING LINE (typed by typing.js) ---------- */
-.typing {
-  font-size: 20px;
-  font-weight: 600;
-  color: #c4b5fd;
-  margin-bottom: 25px;
-}
-
-/* Cursor: solid while typing */
-.typing::after {
-  content: "";
-  display: inline-block;
-  width: 3px;
-  height: 1.1em;
-  margin-left: 3px;
-  vertical-align: text-bottom;
-  background: #c4b5fd;
-}
-
-/* When typing ends: blink a few times, then disappear */
-.typing.typing-done::after {
-  animation: typingCursor 0.7s linear 4 forwards;
-}
-
-@keyframes typingCursor {
-  0%, 49.99% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-/* Used by the resume button hover effect */
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-/* ---------- MATRIX BACKGROUND ---------- */
-#matrix {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  background: #0f0a1f;
-}
-
-/* ---------- REGULAR TEXT BOLD + WHITE ---------- */
-.container p,
-.card p,
-.typing {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* ---------- TWO-COLUMN ABOUT LAYOUT ---------- */
-.about-layout {
-  display: flex;
-  align-items: flex-start; /* FIXED */
-  justify-content: space-between;
-  gap: 50px;
-  margin-top: 40px;
-}
-
-/* Left side text */
-.about-text {
-  flex: 1;
-}
-
-/* Right side photo */
-.about-photo {
-  flex: 0 0 380px;
-  display: flex;
-  flex-direction: column; /* FIXED */
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-}
-
-/* Profile photo */
-.profile-photo {
-  width: 340px;
-  max-width: 100%;
-  border-radius: 18px;
-  box-shadow: 0 0 18px rgba(196, 181, 253, 0.25);
-}
-
-/* ---------- MOBILE RESPONSIVE FIX ---------- */
-@media (max-width: 800px) {
-  .about-layout {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .about-photo {
-    margin-top: 20px;
-  }
-}
-
-/* ---------- RESUME BUTTON ---------- */
-.resume-btn {
-  margin-top: 20px;
-  padding: 12px 26px;
-  font-size: 18px;
-  font-family: "Courier New", monospace;
-  color: #c4b5fd;
-  background: rgba(15, 10, 31, 0.7);
-  border: 1px solid rgba(196, 181, 253, 0.4);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: 0.25s ease;
-  box-shadow: 0 0 12px rgba(196, 181, 253, 0.25);
-  position: relative;
-  overflow: hidden;
-}
-
-.resume-btn:hover {
-  color: #ffffff;
-  border-color: rgba(196, 181, 253, 0.8);
-  box-shadow: 0 0 18px rgba(196, 181, 253, 0.45);
-  transform: translateY(-2px);
-}
-
-/* Default: text visible */
-.resume-btn .btn-text {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-/* Typing animation only on hover */
-.resume-btn:hover .btn-text {
-  animation: typing 1.8s steps(12) forwards;
-}
-
-/* Cursor blink */
-.resume-btn .btn-text::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  width: 2px;
-  background: #c4b5fd;
-  animation: cursorBlink 0.8s infinite;
-}
-
-@keyframes cursorBlink {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-/* ---------- ABOUT PAGE COLUMNS ---------- */
-.about-columns {
-  display: flex;
-  gap: 50px;
-  align-items: flex-start;
-}
-
-.about-left {
-  flex: 0 0 340px;
-}
-
-/* ---------- PROJECT CARD SPACING ---------- */
-.project-card {
-  margin-bottom: 25px;
-}
-
-/* ---------- SMALL SCREENS ---------- */
-@media (max-width: 800px) {
-  .about-columns {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .about-left {
-    flex: none;
-    width: 100%;
-  }
-
-  .container {
-    margin: 30px auto;
-    padding: 16px;
-  }
-
-  nav {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .typing {
-    font-size: 18px;
-  }
-
-  .card {
-    padding: 22px;
-  }
-
-  .resume-image {
-    max-width: 100%;
-    height: auto;
-  }
-}
-
-/* ---------- RESPECT REDUCED MOTION ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .typing::after {
-    display: none;
-  }
-
-  .resume-btn:hover .btn-text {
-    animation: none;
-  }
-}
-
-/* ---------- NETWORK+ BADGE (HOME) ---------- */
-.cert-badge {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 340px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 14px 18px;
-  background: #1a132f;
-  border: 1px solid #3f2c78;
-  border-radius: 16px;
-  text-decoration: none;
-  box-shadow: 0 0 18px rgba(128, 90, 213, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cert-badge:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 24px rgba(196, 181, 253, 0.4);
-}
-
-.cert-badge img {
-  width: 64px;
-  height: 64px;
-  flex-shrink: 0;
-}
-
-.cert-badge-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: left;
-}
-
-.cert-badge-text strong {
-  color: #ffffff;
-  font-size: 15px;
-}
-
-.cert-badge-text small {
-  color: #c4b5fd;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* ---------- CERTIFICATIONS (ABOUT) ---------- */
-.cert-section {
-  margin-top: 60px;
-}
-
-.cert-featured {
-  display: flex;
-  align-items: center;
-  gap: 35px;
-  margin-bottom: 25px;
-}
-
-.cert-featured-badge {
-  width: 150px;
-  height: 150px;
-  flex-shrink: 0;
-}
-
-.cert-featured-info h3,
-.cert-card h3 {
-  margin: 0 0 8px;
-}
-
-.cert-featured-info p,
-.cert-card p {
-  margin: 4px 0;
-}
-
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 25px;
-}
-
-.cert-card {
-  padding: 25px;
-}
-
-.cert-link {
-  display: inline-block;
-  margin-top: 12px;
-  color: #c4b5fd;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.cert-link:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 800px) {
-  .cert-featured {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .cert-featured-badge {
-    width: 120px;
-    height: 120px;
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Ulises: IT technician, web developer, and problem solver based in New York City.">
+  <title>About Me</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="resume.html">Resume</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+
+  <div class="typing">A little more about me</div>
+
+  <h1>About Me</h1>
+
+  <!-- MAIN TWO-COLUMN LAYOUT -->
+  <div class="about-columns">
+
+     <!-- LEFT COLUMN -->
+  <div class="about-left">
+
+    <img src="assets/profile.jpg" class="profile-photo" alt="Portrait of Ulises">
+
+    <div class="info-grid-left">
+
+      <div class="info-item">
+        <h3>Based In</h3>
+        <p>New York City</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Currently</h3>
+        <p>IT Technician (Part‑Time)</p>
+      </div>
+
+      <div class="info-item">
+        <h3>Studying</h3>
+        <p>Networking (CCNA), Operating Systems, AI</p>
+      </div>
+
+    </div>
+
+  </div>
+
+    <!-- RIGHT COLUMN -->
+    <div style="flex:1;">
+
+      <div style="margin-bottom:25px;">
+        <div class="info-item">
+          <h3>I build websites in my free time, explore new content I can learn from and turn into projects, and I help clients and people close to me by troubleshooting issues and doing problem‑solving whenever they need it.</h3>
+          <p>
+  I’m Ulises, your web developer, support specialist, AI‑driven problem solver,
+            and overall tech guy who enjoys helping people build, fix, and improve their ideas.
+</p>
+
+        </div>
+      </div>
+
+      <p>
+  I build websites for clients who need them, and I enjoy the process because it lets me learn and
+         improve even though it is not my main focus. I learn scripting, prompting, and use different AI tools
+         to get better outputs and understand how things work. I enjoy solving problems,
+         and if you are having a hard time with something, you can reach out and I will give you a hand.
+         If I do not know the answer, I take the challenge and work my way to the solution.
+</p>
+
+     <p>
+  I don’t like procrastinating. Once I finish a project, I move right into the next one.
+    I can handle different projects at the same time, multitasking and letting one thing lead into another.
+    It helps everything run smoothly, and I always implement what I learn from one project into the others.
+</p>
+
+     <p>
+  I’m naturally curious and always learning. Whether it’s AI, digital design, networking, or web development,
+       I like understanding how things work and how to make them better.
+</p>
+
+    </div>
+
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <section class="cert-section" id="certifications">
+    <h2>Certifications</h2>
+
+    <div class="card cert-featured">
+      <img src="assets/network-plus-badge.png" alt="CompTIA Network+ Certified badge" class="cert-featured-badge">
+      <div class="cert-featured-info">
+        <h3>CompTIA Network+ (N10-009)</h3>
+        <p>Issued by CompTIA</p>
+        <p>Certified: November 28, 2026</p>
+        <p>Valid through: November 28, 2029</p>
+        <a class="cert-link" href="https://www.credly.com/badges/8967caaa-0970-4527-b699-8d3661090ec4" target="_blank" rel="noopener noreferrer">Verify on Credly →</a>
+      </div>
+    </div>
+
+    <div class="cert-grid">
+
+      <div class="card cert-card">
+        <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+        <p>Issued by Microsoft</p>
+        <a class="cert-link" href="https://learn.microsoft.com/api/credentials/share/en-us/UlisesMora-0697/3F1B1D84F6D60743?sharingId=8BA63788BAFE0389" target="_blank" rel="noopener noreferrer">View credential →</a>
+      </div>
+
+      <div class="card cert-card">
+        <h3>NPower Certificate of Achievement, NETSA</h3>
+        <p>Issued by NPower, 2026</p>
+        <a class="cert-link" href="https://credsverse.com/credentials/c390bacf-a1bc-4374-9043-7dba070848b4?preview=1" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+      </div>
+
+      <div class="card cert-card">
+        <h3>Google UX Design</h3>
+        <p>Issued by Google, on Coursera</p>
+        <a class="cert-link" href="https://www.coursera.org/account/accomplishments/specialization/VPPZCEP9CEWK" target="_blank" rel="noopener noreferrer">View certificate →</a>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 Ulises • 
+  <a href="mailto:ulimoratech@gmail.com">ulimoratech@gmail.com</a> • 
+  <a href="https://www.linkedin.com/in/ulises-mora-061217271" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</footer>
+
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<script src="typing.js"></script>
+<script src="cursor.js"></script>
+<script src="matrix.js"></script>
+
+</body>
+</html>
